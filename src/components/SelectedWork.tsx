@@ -48,8 +48,8 @@ const ROW: WorkCard[] = [
     name: playBusiness.name,
     tagline: playBusiness.tagline,
     tags: ['Fintech', playBusiness.role, playBusiness.location],
-    img: '/home/card-playbusiness.png',
-    imgAlt: 'Play Business profit simulator and investment opportunity',
+    img: '/portfolio/Play_Business/Mobile_Snapshot.png',
+    imgAlt: 'Play Business mobile snapshot — responsive design for investors',
   },
 ];
 
