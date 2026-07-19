@@ -1,0 +1,258 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link, Navigate, useParams } from 'react-router-dom';
+import { Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import Nav from '../components/Nav';
+import Footer from '../components/Footer';
+import { projects, type Screen } from '../data/projects';
+
+/* Every card shares the exact same footprint; images scale down to fit inside. */
+const CARD_SIZE = 'h-[42svh] w-[min(85vw,42svh)] md:h-[52svh] md:w-[52svh]';
+
+/* Horizontal reel: the active card renders at full opacity, the rest sit at 30%.
+   Clicking a card activates it, centers it and swaps the caption below with a dissolve. */
+function Gallery({ screens }: { screens: Screen[] }) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [fullscreenIdx, setFullscreenIdx] = useState<number | null>(null);
+
+  const activate = (i: number) => {
+    setActive(i);
+    const track = trackRef.current;
+    if (!track) return;
+    const el = track.children[i] as HTMLElement | undefined;
+    if (el)
+      // Align the active card's left edge with the page column (= track padding)
+      track.scrollTo({
+        left: el.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft),
+        behavior: 'smooth',
+      });
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (fullscreenIdx === null) return;
+      if (e.key === 'Escape') setFullscreenIdx(null);
+      if (e.key === 'ArrowLeft' && fullscreenIdx > 0) setFullscreenIdx(fullscreenIdx - 1);
+      if (e.key === 'ArrowRight' && fullscreenIdx < screens.length - 1) setFullscreenIdx(fullscreenIdx + 1);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [fullscreenIdx, screens.length]);
+
+  return (
+    <div className="gallery-enter">
+      {/* Fullscreen modal */}
+      {fullscreenIdx !== null && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-sm"
+          onClick={() => setFullscreenIdx(null)}
+        >
+          <div className="relative h-screen w-screen flex items-center justify-center p-4 md:p-8">
+            {/* Close button */}
+            <button
+              type="button"
+              onClick={() => setFullscreenIdx(null)}
+              className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white text-black transition-colors hover:bg-stone/20 md:right-6 md:top-6 animate-in fade-in duration-300"
+              aria-label="Close fullscreen"
+            >
+              <X size={24} />
+            </button>
+
+            {/* Image */}
+            <img
+              src={screens[fullscreenIdx].src}
+              alt={screens[fullscreenIdx].caption}
+              className="max-h-[90vh] max-w-[90vw] object-contain animate-in fade-in duration-300"
+              onClick={(e) => e.stopPropagation()}
+            />
+
+            {/* Left navigation */}
+            {fullscreenIdx > 0 && (
+              <button
+                type="button"
+                onClick={() => setFullscreenIdx(fullscreenIdx - 1)}
+                className="absolute left-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white transition-colors hover:bg-white/40 md:left-6 animate-in fade-in duration-300"
+                aria-label="Previous image"
+              >
+                <ChevronLeft size={24} />
+              </button>
+            )}
+
+            {/* Right navigation */}
+            {fullscreenIdx < screens.length - 1 && (
+              <button
+                type="button"
+                onClick={() => setFullscreenIdx(fullscreenIdx + 1)}
+                className="absolute right-4 bottom-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white transition-colors hover:bg-white/40 md:right-6 md:bottom-6 animate-in fade-in duration-300"
+                aria-label="Next image"
+              >
+                <ChevronRight size={24} />
+              </button>
+            )}
+
+            {/* Counter */}
+            <div className="absolute bottom-4 left-4 font-inter text-sm font-medium text-white/70 md:bottom-6 md:left-6 animate-in fade-in duration-300">
+              {String(fullscreenIdx + 1).padStart(2, '0')} / {String(screens.length).padStart(2, '0')}
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div
+        ref={trackRef}
+        className="no-scrollbar flex items-center gap-2 overflow-x-auto px-[max(1.25rem,calc((100%-1200px)/2+1.25rem))] md:gap-3 md:px-[max(2.5rem,calc((100%-1200px)/2+2.5rem))]"
+      >
+        {screens.map((s, i) => (
+          <div key={s.src} className="group relative shrink-0">
+            <button
+              type="button"
+              onClick={() => activate(i)}
+              aria-label={`Show screen ${i + 1}: ${s.caption}`}
+              className={`flex shrink-0 flex-col bg-white p-5 text-left transition-opacity duration-500 md:p-8 ${CARD_SIZE} ${
+                i === active ? 'opacity-100' : 'opacity-30 hover:opacity-60'
+              }`}
+            >
+              <p className="shrink-0 text-sm font-semibold leading-none md:text-base">
+                {s.caption.split(' — ')[0]}
+              </p>
+              <span className="flex min-h-0 flex-1 items-center justify-center pt-4 md:pt-6">
+                <img
+                  src={s.src}
+                  alt={s.caption}
+                  loading={i < 3 ? 'eager' : 'lazy'}
+                  draggable={false}
+                  className="max-h-full max-w-full object-contain"
+                />
+              </span>
+            </button>
+            {/* Fullscreen expand button */}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setFullscreenIdx(i);
+              }}
+              aria-label="View fullscreen"
+              className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:right-4 md:top-4"
+            >
+              <Maximize2 size={16} />
+            </button>
+          </div>
+        ))}
+      </div>
+
+      {/* Caption — keyed by index so the dissolve re-runs on every change */}
+      <div className="container-page mt-8 pb-16 md:pb-20 flex min-h-[3.5rem] items-start justify-between gap-6">
+        <p key={active} className="caption-dissolve max-w-xl font-inter text-[15px] font-normal leading-relaxed text-stone">
+          {screens[active]?.caption}
+        </p>
+        <p className="shrink-0 font-inter text-sm font-medium tabular-nums text-stone">
+          {String(active + 1).padStart(2, '0')} — {String(screens.length).padStart(2, '0')}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export default function CaseStudy() {
+  const { slug } = useParams();
+  const idx = projects.findIndex((p) => p.slug === slug);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [slug]);
+
+  if (idx === -1) return <Navigate to="/" replace />;
+  const p = projects[idx];
+  const next = projects[(idx + 1) % projects.length];
+  const gallery = p.gallery ?? p.screens;
+
+  return (
+    <div className="relative bg-[#EFEDEA]">
+      <Nav inverted />
+
+      {/* Header — project number + name, Cal Sans; supporting copy in Inter */}
+      <header className="container-page pb-16 pt-20 md:pb-20 md:pt-24">
+        <h1 className="text-[38px] font-bold leading-[1.05] tracking-tight md:text-[58px]">
+          {p.name}
+        </h1>
+        <p className="mt-5 max-w-2xl font-inter text-base leading-relaxed text-stone md:text-lg">
+          {p.tagline}
+        </p>
+      </header>
+
+      {/* Overview — same title style as Home sections */}
+      <section className="container-page grid gap-12 py-6 md:grid-cols-[1.2fr_1fr] md:py-8">
+        <div>
+          <h2 className="text-[36px] font-bold leading-tight">Overview</h2>
+          <p className="mt-6 font-inter text-lg leading-relaxed md:text-xl">{p.summary}</p>
+        </div>
+        <div>
+          <h2 className="text-[36px] font-bold leading-tight">What I did</h2>
+          <ul className="mt-6 space-y-5 border-l border-line pl-5">
+            {p.contribution.map((c) => (
+              <li key={c} className="font-inter text-[15px] leading-relaxed text-stone">
+                {c}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Reel */}
+      <section className="border-t border-line">
+        <Gallery screens={gallery} />
+      </section>
+
+      {/* Metrics */}
+      <section>
+        <div className="container-page border-t border-b border-line grid grid-cols-2 gap-y-10 py-14 md:grid-cols-4">
+          {p.metrics.map((m) => (
+            <div key={m.label} className="pr-6">
+              <p className="text-5xl font-bold tracking-tight">{m.value}</p>
+              <p className="mt-2 max-w-[200px] font-inter text-sm text-stone">{m.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Role · Timeline · Location — closing facts bar */}
+      <section className="container-page border-t border-line py-16 md:py-20">
+        <dl className="grid grid-cols-1 gap-8 sm:grid-cols-3">
+          <div>
+            <dt className="font-inter text-sm font-medium uppercase tracking-[0.08em] text-stone">Role</dt>
+            <dd className="mt-2 text-2xl font-bold">{p.role}</dd>
+          </div>
+          <div>
+            <dt className="font-inter text-sm font-medium uppercase tracking-[0.08em] text-stone">Timeline</dt>
+            <dd className="mt-2 text-2xl font-bold">{p.period}</dd>
+          </div>
+          <div>
+            <dt className="font-inter text-sm font-medium uppercase tracking-[0.08em] text-stone">Location</dt>
+            <dd className="mt-2 text-2xl font-bold">{p.location}</dd>
+          </div>
+        </dl>
+      </section>
+
+      {/* Next project */}
+      <Link
+        to={`/work/${next.slug}`}
+        className="group block border-t border-line transition-colors duration-300 hover:bg-gradient-to-r hover:from-[#D4A574] hover:via-[#BF4D70] hover:to-[#8B2E5F]"
+      >
+        <div className="container-page flex items-baseline justify-between py-14">
+          <div>
+            <p className="font-inter text-sm font-medium uppercase tracking-[0.08em] opacity-60 group-hover:text-white/70 transition-colors duration-300">
+              Next case study
+            </p>
+            <p className="mt-2 text-[36px] font-bold leading-tight group-hover:text-white transition-colors duration-300">{next.name}</p>
+          </div>
+          <span className="text-4xl transition-transform duration-300 group-hover:translate-x-2 group-hover:text-white">
+            →
+          </span>
+        </div>
+      </Link>
+
+      <Footer />
+    </div>
+  );
+}
