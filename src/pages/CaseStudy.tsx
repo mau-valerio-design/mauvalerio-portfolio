@@ -232,7 +232,7 @@ export default function CaseStudy() {
       {/* Overview — same title style as Home sections */}
       <section className="container-page py-6 md:py-8">
         <h2 className="text-[36px] font-bold leading-tight">Overview</h2>
-        <p className="mt-6 max-w-2xl font-inter text-lg leading-relaxed md:text-xl">{p.summary}</p>
+        <p className="mt-6 max-w-4xl font-inter text-lg leading-relaxed md:text-xl">{p.summary}</p>
       </section>
 
       {/* Reel */}
