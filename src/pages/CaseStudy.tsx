@@ -200,8 +200,10 @@ export default function CaseStudy() {
       </section>
 
       {/* Reel */}
-      <section className="border-t border-b border-line py-14 md:py-20">
-        <Gallery screens={gallery} />
+      <section className="py-14 md:py-20">
+        <div className="container-page border-t border-b border-line py-0">
+          <Gallery screens={gallery} />
+        </div>
       </section>
 
       {/* Metrics */}
@@ -235,22 +237,24 @@ export default function CaseStudy() {
       </section>
 
       {/* Next project */}
-      <Link
-        to={`/work/${next.slug}`}
-        className="group block border-t border-line transition-colors duration-300 hover:bg-gradient-to-r hover:from-[#D4A574] hover:via-[#BF4D70] hover:to-[#8B2E5F]"
-      >
-        <div className="container-page flex items-baseline justify-between py-14">
-          <div>
-            <p className="font-inter text-sm font-medium uppercase tracking-[0.08em] opacity-60 group-hover:text-white/70 transition-colors duration-300">
-              Next case study
-            </p>
-            <p className="mt-2 text-[36px] font-bold leading-tight group-hover:text-white transition-colors duration-300">{next.name}</p>
+      <div className="transition-colors duration-300 hover:bg-gradient-to-r hover:from-[#D4A574] hover:via-[#BF4D70] hover:to-[#8B2E5F]">
+        <Link
+          to={`/work/${next.slug}`}
+          className="group block"
+        >
+          <div className="container-page border-t border-line flex items-baseline justify-between py-14">
+            <div>
+              <p className="font-inter text-sm font-medium uppercase tracking-[0.08em] opacity-60 group-hover:text-white/70 transition-colors duration-300">
+                Next case study
+              </p>
+              <p className="mt-2 text-[36px] font-bold leading-tight group-hover:text-white transition-colors duration-300">{next.name}</p>
+            </div>
+            <span className="text-4xl transition-transform duration-300 group-hover:translate-x-2 group-hover:text-white">
+              →
+            </span>
           </div>
-          <span className="text-4xl transition-transform duration-300 group-hover:translate-x-2 group-hover:text-white">
-            →
-          </span>
-        </div>
-      </Link>
+        </Link>
+      </div>
 
       <Footer />
     </div>
