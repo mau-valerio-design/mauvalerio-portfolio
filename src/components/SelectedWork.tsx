@@ -23,8 +23,8 @@ const FEATURED: WorkCard = {
   name: diagnostikare.name,
   tagline: diagnostikare.tagline,
   tags: ['Telemedicine', diagnostikare.role, diagnostikare.location],
-  img: '/portfolio/Diagnostikare/Homescreen.png',
-  imgAlt: 'Diagnostikare homescreen — welcome and quick access to care options',
+  img: '/portfolio/Diagnostikare/Thumbnail.png',
+  imgAlt: 'Diagnostikare telemedicine platform overview',
 };
 
 const ROW: WorkCard[] = [
