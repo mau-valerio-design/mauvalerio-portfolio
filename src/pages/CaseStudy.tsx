@@ -199,8 +199,8 @@ export default function CaseStudy() {
       </section>
 
       {/* Reel */}
-      <section className="py-14 md:py-20">
-        <div className="container-page pt-[60px]">
+      <section className="pb-14 pt-8 md:pb-20 md:pt-10">
+        <div className="container-page">
           <Gallery screens={gallery} />
         </div>
       </section>
