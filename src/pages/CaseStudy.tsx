@@ -200,7 +200,7 @@ export default function CaseStudy() {
 
       {/* Reel */}
       <section className="py-14 md:py-20">
-        <div className="container-page border-t border-line pt-[60px]">
+        <div className="container-page pt-[60px]">
           <Gallery screens={gallery} />
         </div>
       </section>
