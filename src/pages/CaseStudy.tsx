@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { Maximize2, X, ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from 'lucide-react';
@@ -257,16 +257,21 @@ export default function CaseStudy() {
         </ul>
       </section>
 
-      {/* Metrics */}
-      <section>
-        <div className="container-page border-t border-b border-line grid grid-cols-2 gap-y-10 py-14 md:grid-cols-4">
-          {p.metrics.map((m) => (
-            <div key={m.label} className="pr-6">
-              <p className="text-5xl font-bold tracking-tight">{m.value}</p>
-              <p className="mt-2 max-w-[200px] font-inter text-sm text-stone">{m.label}</p>
-            </div>
+      {/* Metrics — big light numbers, label to the right, divider per row (Somos style) */}
+      <section className="container-page border-t border-line py-6 md:py-10">
+        <dl className="grid grid-cols-[max-content_1fr] items-center gap-x-8 md:gap-x-14">
+          {p.metrics.map((m, i) => (
+            <Fragment key={m.label}>
+              {i > 0 && <div className="col-span-2 border-t border-line" />}
+              <dt className="py-6 font-inter text-[52px] font-light leading-none tracking-tight md:py-8 md:text-[80px]">
+                {m.value}
+              </dt>
+              <dd className="py-6 font-inter text-base leading-snug text-stone md:py-8 md:text-lg">
+                {m.label}
+              </dd>
+            </Fragment>
           ))}
-        </div>
+        </dl>
       </section>
 
       {/* Role · Timeline · Location — closing facts bar */}
