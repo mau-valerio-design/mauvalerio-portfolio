@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { Maximize2, X, ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from 'lucide-react';
@@ -148,7 +148,7 @@ function Gallery({ screens }: { screens: Screen[] }) {
 
       <div
         ref={trackRef}
-        className="no-scrollbar flex items-center gap-2 overflow-x-auto px-[max(1.25rem,calc((100%-1200px)/2+1.25rem))] md:gap-3 md:px-[max(2.5rem,calc((100%-1200px)/2+2.5rem))]"
+        className="no-scrollbar flex items-center gap-2 overflow-x-auto px-5 md:gap-3 md:px-10"
       >
         {screens.map((s, i) => (
           <div key={s.src} className="group relative shrink-0">
@@ -242,6 +242,20 @@ export default function CaseStudy() {
         </div>
       </section>
 
+      {/* Metrics */}
+      <section className="border-t border-b border-line">
+        <div className="container-page grid grid-cols-2 gap-y-10 py-14 md:grid-cols-4 md:py-20">
+          {p.metrics.map((m) => (
+            <div key={m.label} className="pr-6">
+              <p className="text-5xl font-bold tracking-tight" style={{ color: '#571A2F' }}>
+                {m.value}
+              </p>
+              <p className="mt-2 max-w-[200px] font-inter text-sm text-stone">{m.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* What I did */}
       <section className="container-page border-t border-line py-14 md:py-20">
         <h2 className="text-[36px] font-bold leading-tight">What I did</h2>
@@ -255,23 +269,6 @@ export default function CaseStudy() {
             </li>
           ))}
         </ul>
-      </section>
-
-      {/* Metrics — big light numbers, label to the right, divider per row (Somos style) */}
-      <section className="container-page border-t border-line py-6 md:py-10">
-        <dl className="grid grid-cols-[max-content_1fr] items-center gap-x-8 md:gap-x-14">
-          {p.metrics.map((m, i) => (
-            <Fragment key={m.label}>
-              {i > 0 && <div className="col-span-2 border-t border-line" />}
-              <dt className="py-6 font-inter text-[52px] font-light leading-none tracking-tight md:py-8 md:text-[80px]">
-                {m.value}
-              </dt>
-              <dd className="py-6 font-inter text-base leading-snug text-stone md:py-8 md:text-lg">
-                {m.label}
-              </dd>
-            </Fragment>
-          ))}
-        </dl>
       </section>
 
       {/* Role · Timeline · Location — closing facts bar */}
