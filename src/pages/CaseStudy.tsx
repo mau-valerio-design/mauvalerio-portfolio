@@ -200,10 +200,13 @@ export default function CaseStudy() {
         </div>
         <div>
           <h2 className="text-[36px] font-bold leading-tight">What I did</h2>
-          <ul className="mt-6 space-y-5 border-l border-line pl-5">
-            {p.contribution.map((c) => (
-              <li key={c} className="font-inter text-[15px] leading-relaxed text-stone">
-                {c}
+          <ul className="mt-6 space-y-6">
+            {p.contribution.map((c, i) => (
+              <li key={c} className="flex gap-4">
+                <span className="shrink-0 text-[36px] font-bold leading-tight text-line">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <p className="pt-2 font-inter text-[15px] leading-relaxed text-stone">{c}</p>
               </li>
             ))}
           </ul>
