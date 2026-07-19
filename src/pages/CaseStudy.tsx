@@ -193,24 +193,9 @@ export default function CaseStudy() {
       </header>
 
       {/* Overview — same title style as Home sections */}
-      <section className="container-page grid gap-12 py-6 md:grid-cols-[1.2fr_1fr] md:py-8">
-        <div>
-          <h2 className="text-[36px] font-bold leading-tight">Overview</h2>
-          <p className="mt-6 font-inter text-lg leading-relaxed md:text-xl">{p.summary}</p>
-        </div>
-        <div>
-          <h2 className="text-[36px] font-bold leading-tight">What I did</h2>
-          <ul className="mt-6 space-y-6">
-            {p.contribution.map((c, i) => (
-              <li key={c} className="flex gap-4">
-                <span className="shrink-0 text-[36px] font-bold leading-tight text-line">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <p className="pt-2 font-inter text-[15px] leading-relaxed text-stone">{c}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section className="container-page py-6 md:py-8">
+        <h2 className="text-[36px] font-bold leading-tight">Overview</h2>
+        <p className="mt-6 max-w-2xl font-inter text-lg leading-relaxed md:text-xl">{p.summary}</p>
       </section>
 
       {/* Reel */}
@@ -218,6 +203,21 @@ export default function CaseStudy() {
         <div className="container-page border-t border-line pt-[60px]">
           <Gallery screens={gallery} />
         </div>
+      </section>
+
+      {/* What I did */}
+      <section className="container-page border-t border-line py-14 md:py-20">
+        <h2 className="text-[36px] font-bold leading-tight">What I did</h2>
+        <ul className="mt-8 max-w-3xl space-y-6">
+          {p.contribution.map((c, i) => (
+            <li key={c} className="flex gap-4">
+              <span className="shrink-0 text-[36px] font-bold leading-tight text-line">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <p className="pt-2 font-inter text-[15px] leading-relaxed text-stone">{c}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Metrics */}
