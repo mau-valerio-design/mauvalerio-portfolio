@@ -123,7 +123,7 @@ export default function SelectedWork() {
         <Reveal delay={100}>
           <Link
             to={`/work/${FEATURED.slug}`}
-            className="group grid gap-10 bg-white p-8 md:grid-cols-[1fr_1.5fr] md:items-center md:gap-12 md:p-14"
+            className="group grid gap-8 bg-white p-6 md:grid-cols-[1fr_1.5fr] md:items-center md:gap-10 md:p-11"
           >
             <div>
               <CardTitle card={FEATURED} />
@@ -133,7 +133,7 @@ export default function SelectedWork() {
                 src={FEATURED.img}
                 alt={FEATURED.imgAlt}
                 loading="lazy"
-                className="max-h-[380px] w-auto max-w-full transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                className="max-h-[304px] w-auto max-w-full transition-transform duration-500 ease-out group-hover:scale-[1.02]"
               />
             </div>
           </Link>
