@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Maximize2, X, ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from 'lucide-react';
 import Nav from '../components/Nav';
 import Footer from '../components/Footer';
 import { projects, type Screen } from '../data/projects';
@@ -15,6 +15,12 @@ function Gallery({ screens }: { screens: Screen[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [fullscreenIdx, setFullscreenIdx] = useState<number | null>(null);
+  const [zoomed, setZoomed] = useState(false);
+  const [zoomOrigin, setZoomOrigin] = useState('50% 50%');
+
+  useEffect(() => {
+    setZoomed(false);
+  }, [fullscreenIdx]);
 
   const activate = (i: number) => {
     setActive(i);
@@ -32,13 +38,16 @@ function Gallery({ screens }: { screens: Screen[] }) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (fullscreenIdx === null) return;
-      if (e.key === 'Escape') setFullscreenIdx(null);
+      if (e.key === 'Escape') {
+        if (zoomed) setZoomed(false);
+        else setFullscreenIdx(null);
+      }
       if (e.key === 'ArrowLeft' && fullscreenIdx > 0) setFullscreenIdx(fullscreenIdx - 1);
       if (e.key === 'ArrowRight' && fullscreenIdx < screens.length - 1) setFullscreenIdx(fullscreenIdx + 1);
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [fullscreenIdx, screens.length]);
+  }, [fullscreenIdx, screens.length, zoomed]);
 
   const fullscreenModal =
     fullscreenIdx !== null &&
@@ -59,12 +68,26 @@ function Gallery({ screens }: { screens: Screen[] }) {
           </button>
 
           {/* Image */}
-          <img
-            src={screens[fullscreenIdx].src}
-            alt={screens[fullscreenIdx].caption}
-            className="max-h-[90vh] max-w-[90vw] object-contain animate-in fade-in duration-300"
-            onClick={(e) => e.stopPropagation()}
-          />
+          <div className="max-h-[90vh] max-w-[90vw] overflow-hidden">
+            <img
+              src={screens[fullscreenIdx].src}
+              alt={screens[fullscreenIdx].caption}
+              className={`max-h-[90vh] max-w-[90vw] object-contain animate-in fade-in duration-300 transition-transform duration-300 ease-out ${
+                zoomed ? 'scale-[2] cursor-zoom-out' : 'cursor-zoom-in'
+              }`}
+              style={{ transformOrigin: zoomOrigin }}
+              onClick={(e) => {
+                e.stopPropagation();
+                if (!zoomed) {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  const x = ((e.clientX - rect.left) / rect.width) * 100;
+                  const y = ((e.clientY - rect.top) / rect.height) * 100;
+                  setZoomOrigin(`${x}% ${y}%`);
+                }
+                setZoomed((z) => !z);
+              }}
+            />
+          </div>
 
           {/* Left navigation */}
           {fullscreenIdx > 0 && (
@@ -100,6 +123,20 @@ function Gallery({ screens }: { screens: Screen[] }) {
           <div className="absolute bottom-4 left-4 font-inter text-sm font-medium text-white/70 md:bottom-6 md:left-6 animate-in fade-in duration-300">
             {String(fullscreenIdx + 1).padStart(2, '0')} / {String(screens.length).padStart(2, '0')}
           </div>
+
+          {/* Zoom toggle */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setZoomOrigin('50% 50%');
+              setZoomed((z) => !z);
+            }}
+            className="absolute bottom-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white transition-colors hover:bg-white/40 md:bottom-6 md:right-6 animate-in fade-in duration-300"
+            aria-label={zoomed ? 'Zoom out' : 'Zoom in'}
+          >
+            {zoomed ? <ZoomOut size={20} /> : <ZoomIn size={20} />}
+          </button>
         </div>
       </div>,
       document.body,
