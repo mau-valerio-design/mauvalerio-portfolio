@@ -15,6 +15,7 @@ interface WorkCard {
 }
 
 const diagnostikare = bySlug('diagnostikare');
+const temis = bySlug('temis');
 const dingdoor = bySlug('dingdoor');
 const playBusiness = bySlug('play-business');
 
@@ -29,9 +30,10 @@ const FEATURED: WorkCard = {
 
 const ROW: WorkCard[] = [
   {
-    name: 'Temis',
-    tagline: 'An AI platform automating notarial processes for notary offices in Mexico.',
-    tags: ['Legaltech AI', 'Co-Founder & Head of Product', 'Mexico City, MX'],
+    slug: temis.slug,
+    name: temis.name,
+    tagline: temis.tagline,
+    tags: ['Legaltech AI', temis.role, temis.location],
     img: '/home/card-temis.png',
     imgAlt: 'Temis legal AI agent on desktop and mobile',
   },

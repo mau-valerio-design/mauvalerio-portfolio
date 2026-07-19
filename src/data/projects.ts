@@ -115,6 +115,36 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'temis',
+    name: 'Temis',
+    sector: 'Legaltech · Notarial AI',
+    platform: 'Web',
+    role: 'Co-Founder & Head of Product',
+    period: '2025 — Present',
+    location: 'Mexico City, MX',
+    tagline: 'An AI copilot that drafts notarial deeds — in the voice of your notary, in under five minutes.',
+    summary:
+      'My first venture: a legaltech platform that automates notarial processes through AI. I defined the product from scratch — mapping the real workflows inside a notary office, shaping the value proposition, and building both the brand identity and the platform design. Temis works directly inside each office’s own database, so nothing is ever exposed publicly, and drafts complete deeds in the notary’s own language and format. I led commercial validation in person, pitching and demoing to notary offices and turning their feedback into the roadmap.',
+    contribution: [
+      'Mapped the notarial workflow end to end — from document intake to deed drafting — and translated dense legal processes into a product a notary’s team can actually use.',
+      'Designed the multi-agent experience: transcription of documents of any size, data extraction and validation, and full draft generation in notary-specific language and format.',
+      'Built the brand identity and the platform design from zero, and ran commercial validation in person — demoing with real notarial documents to turn feedback into the roadmap.',
+    ],
+    metrics: [
+      { value: '90%', label: 'Time saved on legal drafting work' },
+      { value: '5×', label: 'Productivity increase for notary teams' },
+      { value: '<5 min', label: 'To draft a complete deed with context' },
+      { value: '10+', label: 'AI agents working in coordination' },
+    ],
+    screens: [
+      { src: '/portfolio/Temis/Brand_Temis.jpg', caption: 'Brand identity — the visual system built from scratch for Temis' },
+    ],
+    theme: { bg: '#1A1A2E', fg: '#FFFFFF', accent: '#C9A227' },
+    gallery: [
+      { src: '/portfolio/Temis/Brand_Temis.jpg', caption: 'Brand identity — the visual system built from scratch for Temis' },
+    ],
+  },
+  {
     slug: 'play-business',
     name: 'Play Business',
     sector: 'Fintech · Crowdfunding',
