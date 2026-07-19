@@ -133,7 +133,7 @@ export default function SelectedWork() {
                 src={FEATURED.img}
                 alt={FEATURED.imgAlt}
                 loading="lazy"
-                className="max-h-[365px] w-auto max-w-full transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                className="max-h-[292px] w-auto max-w-full transition-transform duration-500 ease-out group-hover:scale-[1.02]"
               />
             </div>
           </Link>
