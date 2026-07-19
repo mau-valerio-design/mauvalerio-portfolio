@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import Nav from '../components/Nav';
@@ -39,64 +40,74 @@ function Gallery({ screens }: { screens: Screen[] }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [fullscreenIdx, screens.length]);
 
-  return (
-    <div className="gallery-enter">
-      {/* Fullscreen modal */}
-      {fullscreenIdx !== null && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-sm"
-          onClick={() => setFullscreenIdx(null)}
-        >
-          <div className="relative h-screen w-screen flex items-center justify-center px-4 md:px-8 py-40 md:py-56">
-            {/* Close button */}
+  const fullscreenModal =
+    fullscreenIdx !== null &&
+    createPortal(
+      <div
+        className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-sm"
+        onClick={() => setFullscreenIdx(null)}
+      >
+        <div className="relative h-screen w-screen flex items-center justify-center px-4 md:px-8 py-40 md:py-56">
+          {/* Close button */}
+          <button
+            type="button"
+            onClick={() => setFullscreenIdx(null)}
+            className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white text-black transition-colors hover:bg-stone/20 md:right-6 md:top-6 animate-in fade-in duration-300"
+            aria-label="Close fullscreen"
+          >
+            <X size={24} />
+          </button>
+
+          {/* Image */}
+          <img
+            src={screens[fullscreenIdx].src}
+            alt={screens[fullscreenIdx].caption}
+            className="max-h-[90vh] max-w-[90vw] object-contain animate-in fade-in duration-300"
+            onClick={(e) => e.stopPropagation()}
+          />
+
+          {/* Left navigation */}
+          {fullscreenIdx > 0 && (
             <button
               type="button"
-              onClick={() => setFullscreenIdx(null)}
-              className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white text-black transition-colors hover:bg-stone/20 md:right-6 md:top-6 animate-in fade-in duration-300"
-              aria-label="Close fullscreen"
+              onClick={(e) => {
+                e.stopPropagation();
+                setFullscreenIdx(fullscreenIdx - 1);
+              }}
+              className="absolute left-4 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/20 text-white transition-colors hover:bg-white/40 md:left-6 animate-in fade-in duration-300"
+              aria-label="Previous image"
             >
-              <X size={24} />
+              <ChevronLeft size={24} />
             </button>
+          )}
 
-            {/* Image */}
-            <img
-              src={screens[fullscreenIdx].src}
-              alt={screens[fullscreenIdx].caption}
-              className="max-h-[90vh] max-w-[90vw] object-contain animate-in fade-in duration-300"
-              onClick={(e) => e.stopPropagation()}
-            />
+          {/* Right navigation */}
+          {fullscreenIdx < screens.length - 1 && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setFullscreenIdx(fullscreenIdx + 1);
+              }}
+              className="absolute right-4 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/20 text-white transition-colors hover:bg-white/40 md:right-6 animate-in fade-in duration-300"
+              aria-label="Next image"
+            >
+              <ChevronRight size={24} />
+            </button>
+          )}
 
-            {/* Left navigation */}
-            {fullscreenIdx > 0 && (
-              <button
-                type="button"
-                onClick={() => setFullscreenIdx(fullscreenIdx - 1)}
-                className="absolute left-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white transition-colors hover:bg-white/40 md:left-6 animate-in fade-in duration-300"
-                aria-label="Previous image"
-              >
-                <ChevronLeft size={24} />
-              </button>
-            )}
-
-            {/* Right navigation */}
-            {fullscreenIdx < screens.length - 1 && (
-              <button
-                type="button"
-                onClick={() => setFullscreenIdx(fullscreenIdx + 1)}
-                className="absolute right-4 bottom-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white transition-colors hover:bg-white/40 md:right-6 md:bottom-6 animate-in fade-in duration-300"
-                aria-label="Next image"
-              >
-                <ChevronRight size={24} />
-              </button>
-            )}
-
-            {/* Counter */}
-            <div className="absolute bottom-4 left-4 font-inter text-sm font-medium text-white/70 md:bottom-6 md:left-6 animate-in fade-in duration-300">
-              {String(fullscreenIdx + 1).padStart(2, '0')} / {String(screens.length).padStart(2, '0')}
-            </div>
+          {/* Counter */}
+          <div className="absolute bottom-4 left-4 font-inter text-sm font-medium text-white/70 md:bottom-6 md:left-6 animate-in fade-in duration-300">
+            {String(fullscreenIdx + 1).padStart(2, '0')} / {String(screens.length).padStart(2, '0')}
           </div>
         </div>
-      )}
+      </div>,
+      document.body,
+    );
+
+  return (
+    <div className="gallery-enter">
+      {fullscreenModal}
 
       <div
         ref={trackRef}
