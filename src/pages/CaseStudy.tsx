@@ -183,7 +183,7 @@ export default function CaseStudy() {
       <Nav inverted />
 
       {/* Header — project number + name, Cal Sans; supporting copy in Inter */}
-      <header className="container-page pb-16 pt-20 md:pb-20 md:pt-24">
+      <header className="container-page pb-8 pt-20 md:pb-10 md:pt-24">
         <h1 className="text-[38px] font-bold leading-[1.05] tracking-tight md:text-[58px]">
           {p.name}
         </h1>
