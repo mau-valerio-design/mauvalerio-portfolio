@@ -19,16 +19,19 @@ const temis = bySlug('temis');
 const dingdoor = bySlug('dingdoor');
 const playBusiness = bySlug('play-business');
 
-const FEATURED: WorkCard = {
-  slug: diagnostikare.slug,
-  name: diagnostikare.name,
-  tagline: diagnostikare.tagline,
-  tags: ['Telemedicine', diagnostikare.role, diagnostikare.location],
-  img: '/portfolio/Diagnostikare/Thumbnail.png',
-  imgAlt: 'Diagnostikare telemedicine platform overview',
-};
-
-const ROW: WorkCard[] = [
+/* Asymmetric 2-column grid: each row pairs a wide card with a narrow one,
+   and the proportions flip between rows to keep the section dynamic. */
+const CARDS: (WorkCard & { wide: boolean; tall: boolean })[] = [
+  {
+    slug: diagnostikare.slug,
+    name: diagnostikare.name,
+    tagline: diagnostikare.tagline,
+    tags: ['Telemedicine', diagnostikare.role, diagnostikare.location],
+    img: '/portfolio/Diagnostikare/Thumbnail.png',
+    imgAlt: 'Diagnostikare telemedicine platform overview',
+    wide: true,
+    tall: true,
+  },
   {
     slug: temis.slug,
     name: temis.name,
@@ -36,6 +39,8 @@ const ROW: WorkCard[] = [
     tags: ['Legaltech AI', temis.role, temis.location],
     img: '/home/card-temis.png',
     imgAlt: 'Temis legal AI agent on desktop and mobile',
+    wide: false,
+    tall: true,
   },
   {
     slug: dingdoor.slug,
@@ -44,6 +49,8 @@ const ROW: WorkCard[] = [
     tags: ['Home Services', dingdoor.role, dingdoor.location],
     img: '/home/card-dingdoor.png',
     imgAlt: 'Dingdoor native app on a red iPhone',
+    wide: false,
+    tall: false,
   },
   {
     slug: playBusiness.slug,
@@ -52,6 +59,8 @@ const ROW: WorkCard[] = [
     tags: ['Fintech', playBusiness.role, playBusiness.location],
     img: '/portfolio/Play_Business/Mobile_Snapshot.png',
     imgAlt: 'Play Business mobile snapshot — responsive design for investors',
+    wide: true,
+    tall: false,
   },
 ];
 
@@ -121,58 +130,39 @@ export default function SelectedWork() {
           <h2 className="mb-10 text-[36px] font-bold leading-tight">Selected work</h2>
         </Reveal>
 
-        {/* Featured — Diagnostikare, full width: copy left, laptop right */}
-        <Reveal delay={100}>
-          <Link
-            to={`/work/${FEATURED.slug}`}
-            className="group grid gap-8 bg-white p-6 md:grid-cols-[1fr_1.5fr] md:items-start md:gap-10 md:p-11"
-          >
-            <div>
-              <CardTitle card={FEATURED} />
-              <Tags tags={FEATURED.tags} />
-            </div>
-            <div className="flex items-center justify-center">
-              <img
-                src={FEATURED.img}
-                alt={FEATURED.imgAlt}
-                loading="lazy"
-                className="max-h-[292px] w-auto max-w-full transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-              />
-            </div>
-          </Link>
-        </Reveal>
-
-        {/* Row of three — Temis, Dingdoor, Play Business */}
-        <div className="mt-10 grid gap-x-2.5 gap-y-10 md:grid-cols-3">
-          {ROW.map((card, i) => {
-            const inner = (
-              <>
-                <div className="p-8 pb-0">
+        {/* Asymmetric grid — wide/narrow pairs that flip proportions per row */}
+        <div className="grid grid-cols-1 gap-2.5 md:grid-cols-12">
+          {CARDS.map((card, i) => (
+            <Reveal
+              key={card.name}
+              delay={100 + i * 120}
+              className={`flex flex-col ${card.wide ? 'md:col-span-7' : 'md:col-span-5'}`}
+            >
+              <Link
+                to={`/work/${card.slug}`}
+                className="group flex flex-1 flex-col bg-white"
+              >
+                <div className="p-8 pb-0 md:p-10 md:pb-0">
                   <CardTitle card={card} />
                   <Tags tags={card.tags} />
                 </div>
-                <div className="flex min-h-[300px] flex-1 items-center justify-center p-8 md:min-h-[340px]">
+                <div
+                  className={`flex flex-1 items-center justify-center p-8 md:p-10 ${
+                    card.tall ? 'min-h-[300px] md:min-h-[380px]' : 'min-h-[260px] md:min-h-[300px]'
+                  }`}
+                >
                   <img
                     src={card.img}
                     alt={card.imgAlt}
                     loading="lazy"
-                    className="max-h-[280px] w-auto max-w-full transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    className={`w-auto max-w-full transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
+                      card.tall ? 'max-h-[320px] md:max-h-[360px]' : 'max-h-[240px] md:max-h-[260px]'
+                    }`}
                   />
                 </div>
-              </>
-            );
-            return (
-              <Reveal key={card.name} delay={150 + i * 120} className="flex flex-col">
-                {card.slug ? (
-                  <Link to={`/work/${card.slug}`} className="group flex flex-1 flex-col bg-white">
-                    {inner}
-                  </Link>
-                ) : (
-                  <div className="group flex flex-1 flex-col bg-white">{inner}</div>
-                )}
-              </Reveal>
-            );
-          })}
+              </Link>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
