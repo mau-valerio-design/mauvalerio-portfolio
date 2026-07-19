@@ -47,7 +47,7 @@ function Gallery({ screens }: { screens: Screen[] }) {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-sm"
           onClick={() => setFullscreenIdx(null)}
         >
-          <div className="relative h-screen w-screen flex items-center justify-center p-4 md:p-8">
+          <div className="relative h-screen w-screen flex items-center justify-center px-4 md:px-8 py-16 md:py-24">
             {/* Close button */}
             <button
               type="button"
