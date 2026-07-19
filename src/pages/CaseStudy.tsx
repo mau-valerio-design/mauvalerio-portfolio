@@ -191,7 +191,7 @@ function Gallery({ screens }: { screens: Screen[] }) {
 
       {/* Caption — keyed by index so the dissolve re-runs on every change */}
       <div className="container-page mt-8 pb-16 md:pb-20 flex min-h-[3.5rem] items-start justify-between gap-6">
-        <p key={active} className="caption-dissolve max-w-xl font-inter text-[15px] font-normal leading-relaxed text-stone">
+        <p key={active} className="caption-dissolve max-w-xl font-inter text-base font-normal leading-relaxed text-stone">
           {screens[active]?.caption}
         </p>
         <p className="shrink-0 font-inter text-sm font-medium tabular-nums text-stone">
