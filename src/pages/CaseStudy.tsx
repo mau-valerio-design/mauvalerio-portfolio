@@ -247,9 +247,7 @@ export default function CaseStudy() {
         <div className="container-page grid grid-cols-2 gap-y-10 py-14 md:grid-cols-4 md:py-20">
           {p.metrics.map((m) => (
             <div key={m.label} className="pr-6">
-              <p className="text-5xl font-bold tracking-tight" style={{ color: '#571A2F' }}>
-                {m.value}
-              </p>
+              <p className="text-5xl font-bold tracking-tight text-ink">{m.value}</p>
               <p className="mt-2 max-w-[200px] font-inter text-sm text-stone">{m.label}</p>
             </div>
           ))}
@@ -262,7 +260,10 @@ export default function CaseStudy() {
         <ul className="mt-8 max-w-3xl space-y-6">
           {p.contribution.map((c, i) => (
             <li key={c} className="flex gap-4">
-              <span className="shrink-0 text-[36px] font-bold leading-tight text-line">
+              <span
+                className="shrink-0 text-[36px] font-bold leading-tight"
+                style={{ color: '#571A2F' }}
+              >
                 {String(i + 1).padStart(2, '0')}
               </span>
               <p className="pt-2 font-inter text-[15px] leading-relaxed text-stone">{c}</p>
