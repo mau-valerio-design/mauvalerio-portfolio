@@ -125,10 +125,11 @@ export default function SelectedWork() {
         <Reveal delay={100}>
           <Link
             to={`/work/${FEATURED.slug}`}
-            className="group grid gap-8 bg-white p-6 md:grid-cols-[1fr_1.5fr] md:items-center md:gap-10 md:p-11"
+            className="group grid gap-8 bg-white p-6 md:grid-cols-[1fr_1.5fr] md:items-start md:gap-10 md:p-11"
           >
             <div>
               <CardTitle card={FEATURED} />
+              <Tags tags={FEATURED.tags} />
             </div>
             <div className="flex items-center justify-center">
               <img
@@ -139,7 +140,6 @@ export default function SelectedWork() {
               />
             </div>
           </Link>
-          <Tags tags={FEATURED.tags} />
         </Reveal>
 
         {/* Row of three — Temis, Dingdoor, Play Business */}
@@ -149,6 +149,7 @@ export default function SelectedWork() {
               <>
                 <div className="p-8 pb-0">
                   <CardTitle card={card} />
+                  <Tags tags={card.tags} />
                 </div>
                 <div className="flex min-h-[300px] flex-1 items-center justify-center p-8 md:min-h-[340px]">
                   <img
@@ -169,7 +170,6 @@ export default function SelectedWork() {
                 ) : (
                   <div className="group flex flex-1 flex-col bg-white">{inner}</div>
                 )}
-                <Tags tags={card.tags} className="md:min-h-[100px]" />
               </Reveal>
             );
           })}
