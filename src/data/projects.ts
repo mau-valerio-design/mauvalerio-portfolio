@@ -1,0 +1,192 @@
+export interface Metric {
+  value: string;
+  label: string;
+}
+
+export interface Screen {
+  src: string;
+  caption: string;
+}
+
+export interface Project {
+  slug: string;
+  name: string;
+  sector: string;
+  platform: string;
+  role: string;
+  period: string;
+  location: string;
+  tagline: string;
+  summary: string;
+  contribution: string[];
+  metrics: Metric[];
+  screens: Screen[];
+  gallery?: Screen[];
+  theme: {
+    bg: string; // case hero / hover background
+    fg: string; // text on bg
+    accent: string;
+  };
+}
+
+export const projects: Project[] = [
+  {
+    slug: 'dingdoor',
+    name: 'Dingdoor',
+    sector: 'Home Services Marketplace',
+    platform: 'iOS · Android · Web',
+    role: 'Head of Product',
+    period: '2023 — 2026',
+    location: 'Miami, US',
+    tagline: 'A two-sided marketplace where any home service is three quotes away.',
+    summary:
+      'Built and scaled a home-service marketplace that lets users request any service for free and compare up to three quotes from verified providers. I owned the full UX, the design system, the back office and the brand — shipping 50+ features while leading a 10-person team across 5 countries, reporting to the CEO.',
+    contribution: [
+      'Designed both sides of the marketplace: the customer request flow (AI-generated qualifying questions, provider matching, chat and calls) and the provider economy (credits, guaranteed connections, Dingdoorpro subscription).',
+      'Created the design system from scratch — Poppins-based type ramp, playful pink/orange/blue palette and a rounded illustration language that keeps a transactional product feeling human.',
+      'Ran continuous discovery with customers and providers in Miami to turn churn and refund pain points into the credit-guarantee model.',
+    ],
+    metrics: [
+      { value: '4×', label: 'Monthly requests, 340 → 1,500' },
+      { value: '30k+', label: 'Users signed up' },
+      { value: '3×', label: 'Annual revenue in two years' },
+      { value: '50+', label: 'Features shipped' },
+    ],
+    screens: [
+      { src: '/work/page-01.png', caption: 'Homepage & responsive web — service-request bar and visual mosaic' },
+      { src: '/work/page-02.png', caption: 'Customer features — inbox, chat, provider profiles and AI-guided requests' },
+      { src: '/work/page-03.png', caption: 'Provider features — onboarding, request inbox, credits and Dingdoorpro subscription' },
+      { src: '/work/page-04.png', caption: 'Design system — color, Poppins type ramp and illustration language' },
+    ],
+    theme: { bg: '#F5305E', fg: '#FFFFFF', accent: '#FF8A00' },
+    gallery: [
+      { src: '/portfolio/Dingdoor/Home_web_app_version.png', caption: 'Home, web app — a service-request bar and visual mosaic welcome every visitor' },
+      { src: '/portfolio/Dingdoor/Home_Native_App_Version.png', caption: 'Home, native app — the same request-first logic adapted to iOS and Android' },
+      { src: '/portfolio/Dingdoor/Searching_screen.png', caption: 'Search — any home service, found in seconds' },
+      { src: '/portfolio/Dingdoor/3-step_AI_Agent_questions.png', caption: 'AI Agent — three qualifying questions generated per service to scope the job' },
+      { src: '/portfolio/Dingdoor/Request_sent_notice.png', caption: 'Request sent — clear confirmation while providers are matched' },
+      { src: '/portfolio/Dingdoor/Inbox.png', caption: 'Inbox — every conversation and quote in one place' },
+      { src: '/portfolio/Dingdoor/Chat.png', caption: 'Chat — where customers and providers negotiate and close the deal' },
+      { src: '/portfolio/Dingdoor/Provider_profile.png', caption: 'Provider profile — reviews, verified badges and past work build trust' },
+      { src: '/portfolio/Dingdoor/On_boarding_screen_for_providers.png', caption: 'Provider onboarding — from download to first job with minimal friction' },
+      { src: '/portfolio/Dingdoor/New_available_requests_inbox.png', caption: 'Available requests — providers browse and pick jobs that fit' },
+      { src: '/portfolio/Dingdoor/Job_acceptance_with_request_details.png', caption: 'Job acceptance — full request details before spending a credit' },
+      { src: '/portfolio/Dingdoor/Buy_credits_pop-up.png', caption: 'Credits — the provider economy, with guaranteed connections' },
+      { src: '/portfolio/Dingdoor/Dingdoorpro_subscription.png', caption: 'Dingdoorpro — the subscription tier for high-volume providers' },
+      { src: '/portfolio/Dingdoor/Provider_account.png', caption: 'Provider account — earnings, credits and reputation at a glance' },
+    ],
+  },
+  {
+    slug: 'diagnostikare',
+    name: 'Diagnostikare',
+    sector: 'Telemedicine Platform',
+    platform: 'iOS · Android · Web',
+    role: 'Lead Product Designer',
+    period: '2024 — Present',
+    location: 'Mexico City, MX',
+    tagline: 'Fast, reliable and secure medical care — redesigned end to end.',
+    summary:
+      'Led the redesign of the platform’s identity and end-to-end UX: how patients access care, connect with specialists via chat and video, and receive accurate diagnoses and personalized recommendations. Integrated Shen AI Face Scan for vital-sign detection before consultations, and shipped a corporate dashboard that quantifies the cost of employee absenteeism.',
+    contribution: [
+      'Redesigned the patient journey: symptom flows with visual pain indicators, medic selection, health profile and medical records.',
+      'Designed the communication layer — chat, mobile and desktop video consultations — where trust is won or lost in a medical product.',
+      'Built the design system: Merriweather for credible medical titles, Nunito Sans for an approachable body, greens that reinforce health with purple/orange accents for key interactions.',
+    ],
+    metrics: [
+      { value: 'AI', label: 'Shen AI Face Scan vital-sign integration' },
+      { value: 'B2B', label: 'Corporate absenteeism dashboard launched' },
+      { value: 'E2E', label: 'Full UX & identity redesign' },
+    ],
+    screens: [
+      { src: '/work/page-05.png', caption: 'Homepage, onboarding and registration — two primary paths to see a doctor' },
+      { src: '/work/page-06.png', caption: 'Patient features — health profile, symptom flow and medic selection' },
+      { src: '/work/page-07.png', caption: 'Communication — chat and video consultation on mobile and desktop' },
+      { src: '/work/page-08.png', caption: 'Design system — Merriweather + Nunito Sans, calming medical palette' },
+    ],
+    theme: { bg: '#0E4A2F', fg: '#FFFFFF', accent: '#27C46F' },
+    gallery: [
+      { src: '/portfolio/Diagnostikare/Homescreen.png', caption: 'Homescreen — welcome and quick access to care options' },
+      { src: '/portfolio/Diagnostikare/Onboarding_flow.png', caption: 'Onboarding — patient health profile setup' },
+      { src: '/portfolio/Diagnostikare/My_Health.png', caption: 'My Health — health profile, medical history and vital signs' },
+      { src: '/portfolio/Diagnostikare/Appontment_schedule.png', caption: 'Appointment schedule — visual pain indicators and symptom flow' },
+      { src: '/portfolio/Diagnostikare/Chat.png', caption: 'Chat — secure communication with healthcare specialists' },
+      { src: '/portfolio/Diagnostikare/Chat_and_videocall_mobile.png', caption: 'Chat & video on mobile — consultations on the go' },
+      { src: '/portfolio/Diagnostikare/Videocall_desktop.png', caption: 'Video call desktop — full-screen consultation experience' },
+    ],
+  },
+  {
+    slug: 'play-business',
+    name: 'Play Business',
+    sector: 'Fintech · Crowdfunding',
+    platform: 'Web · Mobile & Desktop',
+    role: 'Head of Design',
+    period: '2016 — 2023',
+    location: 'Mexico City, MX',
+    tagline: 'LatAm’s leading crowdfunding platform, designed from the ground up.',
+    summary:
+      'Seven years shaping Play Business from brand identity to product vision. Owned UX and design strategy for a platform with 28,000+ investors and USD 22.8M raised. Led the KYC and regulatory design work to obtain CNBV Fintech certification, and drove retention through gamification, the Investor’s Portfolio and an in-app wallet.',
+    contribution: [
+      'Designed the investment experience end to end: company snapshots with pitch videos and financial indicators, a profit simulator, three-step checkout and investment upgrades.',
+      'Built the investor dashboard — portfolio, returns, wallet and secondary market — turning dense financial data into something a first-time investor can read.',
+      'Created and maintained the design system spanning 100+ features: Rubik for confident headings, Lato for data-heavy body text, a green-driven palette that communicates financial trust.',
+    ],
+    metrics: [
+      { value: '28k+', label: 'Registered investors' },
+      { value: '$22.8M', label: 'USD raised on the platform' },
+      { value: 'CNBV', label: 'Fintech certification obtained' },
+      { value: '100+', label: 'Features in the design system' },
+    ],
+    screens: [
+      { src: '/work/page-09.png', caption: 'Startup snapshot — pitch videos, key details and financial indicators' },
+      { src: '/work/page-10.png', caption: 'Snapshot features — profit simulator, investment opportunity and team' },
+      { src: '/work/page-11.png', caption: 'Investor features — checkout, upgrades and the investor dashboard' },
+      { src: '/work/page-12.png', caption: 'Design system — Rubik + Lato, green-driven financial palette' },
+    ],
+    theme: { bg: '#22393B', fg: '#FFFFFF', accent: '#8CD44E' },
+    gallery: [
+      { src: '/portfolio/Play_Business/Desktop_Snapshot.png', caption: 'Desktop snapshot — startup overview with pitch video and key metrics' },
+      { src: '/portfolio/Play_Business/Mobile_Snapshot.png', caption: 'Mobile snapshot — responsive design for on-the-go investors' },
+      { src: '/portfolio/Play_Business/Earnings_Simulator.png', caption: 'Earnings simulator — interactive profit projections for each investment' },
+      { src: '/portfolio/Play_Business/Investment_Checkout.png', caption: 'Investment checkout — seamless three-step purchase flow' },
+      { src: '/portfolio/Play_Business/Investor\'s_Dashboard.png', caption: 'Investor dashboard — portfolio performance, returns and wallet overview' },
+    ],
+  },
+];
+
+export const experience = [
+  {
+    company: 'Diagnostikare',
+    role: 'Lead Product Designer',
+    period: 'Jan 2024 — Present',
+    place: 'Mexico City · Telemedicine',
+    note: 'End-to-end UX redesign, Shen AI Face Scan integration, corporate absenteeism dashboard.',
+  },
+  {
+    company: 'Temis',
+    role: 'Co-Founder & Head of Product',
+    period: 'Sep 2025 — Present',
+    place: 'Mexico City · Legaltech',
+    note: 'First venture: AI platform automating notarial processes. Defined the product from scratch and validated it pitching directly to notary offices.',
+  },
+  {
+    company: 'Dingdoor',
+    role: 'Head of Product',
+    period: 'Oct 2023 — Jan 2026',
+    place: 'Miami · Home Services Marketplace',
+    note: 'Grew monthly requests 4×, signed up 30,000+ users and tripled annual revenue. Led a 10-person team across 5 countries.',
+  },
+  {
+    company: 'Play Business',
+    role: 'Head of Design',
+    period: 'May 2016 — Sep 2023',
+    place: 'Mexico City · Fintech',
+    note: 'Product vision and design strategy for LatAm’s leading crowdfunding platform. CNBV Fintech certification, 100+ feature design system.',
+  },
+];
+
+export const contact = {
+  email: 'dgmvalerio@gmail.com',
+  phone: '+52 55 3263 4697',
+  linkedin: 'https://linkedin.com/in/mauvalerio',
+  cv: '/Mauricio-Valerio-CV.pdf',
+};
