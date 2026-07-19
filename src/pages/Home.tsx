@@ -34,19 +34,22 @@ export default function Home() {
 
       {/* Experience */}
       <section id="about" className="container-page py-20 md:py-28">
-        <p className="mb-12 text-[36px] font-bold leading-tight">Experience</p>
-        <ol className="max-w-3xl space-y-10">
+        <h2 className="mb-12 text-[36px] font-bold leading-tight">Experience</h2>
+        <ol className="max-w-3xl">
           {experience.map((e) => (
-            <li key={e.company + e.role} className="grid gap-4 md:grid-cols-[160px_1fr] md:gap-12">
-              <p className="pt-1 font-display text-sm font-normal uppercase tracking-[0.08em] text-stone">
+            <li
+              key={e.company + e.role}
+              className="grid gap-4 border-t border-line py-8 md:grid-cols-[190px_1fr] md:gap-12 md:py-10"
+            >
+              <p className="font-inter text-sm font-medium uppercase tracking-[0.08em] text-stone">
                 {e.period}
               </p>
-              <div className="border-b border-line pb-8">
-                <h3 className="mb-1 font-display text-xl font-normal leading-tight">
-                  {e.company} <span className="text-stone">— {e.role}</span>
+              <div>
+                <h3 className="text-2xl font-bold leading-tight">
+                  {e.company} <span className="font-normal text-stone">— {e.role}</span>
                 </h3>
-                <p className="mb-3 text-sm text-stone">{e.place}</p>
-                <p className="text-sm leading-relaxed text-stone">{e.note}</p>
+                <p className="mt-2 font-inter text-sm text-stone">{e.place}</p>
+                <p className="mt-4 font-inter text-[15px] leading-relaxed text-stone">{e.note}</p>
               </div>
             </li>
           ))}
