@@ -14,7 +14,7 @@ export default function Home() {
       <Nav />
 
       {/* Hero — animated gradient mesh, statement dissolves into place on load */}
-      <section className="relative flex min-h-[75svh] flex-col justify-center py-32 text-paper">
+      <section className="relative flex min-h-[75svh] flex-col justify-center py-24 text-paper">
         <GradientMesh />
         <div className="container-page relative">
           <h1 className="mb-8 max-w-5xl font-display font-normal leading-[1.2] text-[25px] md:text-[32px]">
@@ -33,7 +33,7 @@ export default function Home() {
       <SelectedWork />
 
       {/* Experience */}
-      <section id="about" className="container-page py-20 md:py-28">
+      <section id="about" className="container-page py-16 md:py-20">
         <h2 className="mb-12 text-[36px] font-bold leading-tight">Experience</h2>
         <ol className="max-w-3xl">
           {experience.map((e) => (

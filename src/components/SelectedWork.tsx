@@ -115,7 +115,7 @@ function CardTitle({ card }: { card: WorkCard }) {
 
 export default function SelectedWork() {
   return (
-    <section id="work" className="bg-[#EFEDEA] py-24 md:py-32">
+    <section id="work" className="bg-[#EFEDEA] py-20 md:py-28">
       <div className="container-page">
         <Reveal>
           <h2 className="mb-10 text-[36px] font-bold leading-tight">Selected work</h2>
