@@ -6,7 +6,7 @@ import SelectedWork from '../components/SelectedWork';
 import { experience, contact } from '../data/projects';
 
 const BIO =
-  'I believe great product design is invisible — it solves real problems for real users without announcing itself. Ten years leading design in LatAm and the US taught me that craft only matters when it moves a metric.';
+  'I believe great product design is invisible — it solves real problems for real users without announcing itself. Ten years leading products in LatAm and the US taught me that craft only matters when it moves a metric.';
 
 export default function Home() {
   return (

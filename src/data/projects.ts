@@ -36,11 +36,11 @@ export const projects: Project[] = [
     sector: 'Home Services Marketplace',
     platform: 'iOS · Android · Web',
     role: 'Head of Product',
-    period: '2023 — 2026',
+    period: '2023 — 2025',
     location: 'Miami, US',
     tagline: 'A two-sided marketplace where any home service is three quotes away.',
     summary:
-      'Built and scaled a home-service marketplace that lets users request any service for free and compare up to three quotes from verified providers. I owned the full UX, the design system, the back office and the brand — shipping 50+ features while leading a 10-person team across 5 countries, reporting to the CEO.',
+      'Built and scaled a home-service marketplace that lets users request any service for free and compare up to three quotes from verified providers. I orchestrated the business model strategy and owned the full UX, design system, back office and brand — delivering 15+ products, setting quarterly OKRs and leading an 8-person team across 5 Latin American countries, reporting directly to the CEO.',
     contribution: [
       'Designed both sides of the marketplace: the customer request flow (AI-generated qualifying questions, provider matching, chat and calls) and the provider economy (credits, guaranteed connections, Dingdoorpro subscription).',
       'Created the design system from scratch — Poppins-based type ramp, playful pink/orange/blue palette and a rounded illustration language that keeps a transactional product feeling human.',
@@ -50,7 +50,7 @@ export const projects: Project[] = [
       { value: '4×', label: 'Monthly requests, 340 → 1,500' },
       { value: '30k+', label: 'Users signed up' },
       { value: '3×', label: 'Annual revenue in two years' },
-      { value: '50+', label: 'Features shipped' },
+      { value: '15+', label: 'Products delivered' },
     ],
     screens: [
       { src: '/work/page-01.png', caption: 'Homepage & responsive web — service-request bar and visual mosaic' },
@@ -81,21 +81,22 @@ export const projects: Project[] = [
     name: 'Diagnostikare',
     sector: 'Telemedicine Platform',
     platform: 'iOS · Android · Web',
-    role: 'Lead Product Designer',
+    role: 'Product Consultancy',
     period: '2024 — Present',
     location: 'Mexico City, MX',
     tagline: 'Fast, reliable and secure medical care — redesigned end to end.',
     summary:
-      'Led the redesign of the platform’s identity and end-to-end UX: how patients access care, connect with specialists via chat and video, and receive accurate diagnoses and personalized recommendations. Integrated Shen AI Face Scan for vital-sign detection before consultations, and shipped a corporate dashboard that quantifies the cost of employee absenteeism.',
+      'Led the redesign of the platform’s identity and end-to-end UX: how patients access care, connect with specialists via chat and video, and receive accurate diagnoses and personalized recommendations. Increased medical bookings 35% with a push notification strategy, cut registration churn 50% with conversational WhatsApp flows, and partnered with corporate stakeholders to build a product that detects potential labor fines and anticipates employee absenteeism. Ran 10+ pilots and killed 8 based on user engagement results.',
     contribution: [
       'Redesigned the patient journey: symptom flows with visual pain indicators, medic selection, health profile and medical records.',
       'Designed the communication layer — chat, mobile and desktop video consultations — where trust is won or lost in a medical product.',
       'Built the design system: Merriweather for credible medical titles, Nunito Sans for an approachable body, greens that reinforce health with purple/orange accents for key interactions.',
+      'Designed, vibe-coded and deployed the new diagnostikare.com — the site that presents CORA to patients, employers and health plans, taken from concept to production on my own with AI coding tools.',
     ],
     metrics: [
-      { value: 'AI', label: 'Shen AI Face Scan vital-sign integration' },
-      { value: 'B2B', label: 'Corporate absenteeism dashboard launched' },
-      { value: 'E2E', label: 'Full UX & identity redesign' },
+      { value: '+35%', label: 'Medical bookings via push strategy' },
+      { value: '−50%', label: 'Registration churn with WhatsApp flows' },
+      { value: '10+', label: 'Pilots run, 8 killed on engagement data' },
     ],
     screens: [
       { src: '/work/page-05.png', caption: 'Homepage, onboarding and registration — two primary paths to see a doctor' },
@@ -120,11 +121,11 @@ export const projects: Project[] = [
     sector: 'Legaltech · Notarial AI',
     platform: 'Web',
     role: 'Co-Founder & Head of Product',
-    period: '2025 — Present',
+    period: '2025 — 2026',
     location: 'Mexico City, MX',
     tagline: 'An AI copilot that drafts notarial deeds — in the voice of your notary, in under five minutes.',
     summary:
-      'My first venture: a legaltech platform that automates notarial processes through AI. I defined the product from scratch — mapping the real workflows inside a notary office, shaping the value proposition, and building both the brand identity and the platform design. Temis works directly inside each office’s own database, so nothing is ever exposed publicly, and drafts complete deeds in the notary’s own language and format. I led commercial validation in person, pitching and demoing to notary offices and turning their feedback into the roadmap.',
+      'My first venture: a legaltech platform that automates notarial processes through AI. I defined the product from scratch — mapping the real workflows inside a notary office, shaping the value proposition, and building both the brand identity and the platform design. Temis works directly inside each office’s own database, so nothing is ever exposed publicly, and drafts complete deeds in the notary’s own language and format. I led commercial validation in person, positioning the solution directly to 6+ notary offices and turning their feedback into the roadmap.',
     contribution: [
       'Mapped the notarial workflow end to end — from document intake to deed drafting — and translated dense legal processes into a product a notary’s team can actually use.',
       'Designed the multi-agent experience: transcription of documents of any size, data extraction and validation, and full draft generation in notary-specific language and format.',
@@ -159,22 +160,22 @@ export const projects: Project[] = [
     name: 'Play Business',
     sector: 'Fintech · Crowdfunding',
     platform: 'Web · Mobile & Desktop',
-    role: 'Head of Design',
+    role: 'VP of Product',
     period: '2016 — 2023',
     location: 'Mexico City, MX',
     tagline: 'LatAm’s leading crowdfunding platform, designed from the ground up.',
     summary:
-      'Seven years shaping Play Business from brand identity to product vision. Owned UX and design strategy for a platform with 28,000+ investors and USD 22.8M raised. Led the KYC and regulatory design work to obtain CNBV Fintech certification, and drove retention through gamification, the Investor’s Portfolio and an in-app wallet.',
+      'Seven years shaping Play Business from brand identity to product vision. Defined the product vision and design strategy for a platform with 28,000+ investors and USD 22.8M raised. Led the KYC implementation and the regulatory process to obtain Fintech certification from Mexico’s CNBV — after four years as Product Manager/Owner — alongside a 6-person product team, and drove retention through gamification, the Investor’s Portfolio and an in-app wallet.',
     contribution: [
       'Designed the investment experience end to end: company snapshots with pitch videos and financial indicators, a profit simulator, three-step checkout and investment upgrades.',
       'Built the investor dashboard — portfolio, returns, wallet and secondary market — turning dense financial data into something a first-time investor can read.',
-      'Created and maintained the design system spanning 100+ features: Rubik for confident headings, Lato for data-heavy body text, a green-driven palette that communicates financial trust.',
+      'Built the platform foundations and design system spanning 50+ features: Rubik for confident headings, Lato for data-heavy body text, a green-driven palette that communicates financial trust.',
     ],
     metrics: [
       { value: '28k+', label: 'Registered investors' },
       { value: '$22.8M', label: 'USD raised on the platform' },
       { value: 'CNBV', label: 'Fintech certification obtained' },
-      { value: '100+', label: 'Features in the design system' },
+      { value: '50+', label: 'Platform features built' },
     ],
     screens: [
       { src: '/work/page-09.png', caption: 'Startup snapshot — pitch videos, key details and financial indicators' },
@@ -196,31 +197,31 @@ export const projects: Project[] = [
 export const experience = [
   {
     company: 'Diagnostikare',
-    role: 'Lead Product Designer',
+    role: 'Product Consultancy',
     period: 'Jan 2024 — Present',
     place: 'Mexico City · Telemedicine',
-    note: 'End-to-end UX redesign, Shen AI Face Scan integration, corporate absenteeism dashboard.',
+    note: 'Increased medical bookings 35%, cut registration churn 50%, ran 10+ pilots and killed 8 on engagement data. Designed, vibe-coded and deployed the new diagnostikare.com.',
   },
   {
     company: 'Temis',
     role: 'Co-Founder & Head of Product',
-    period: 'Sep 2025 — Present',
+    period: 'Sep 2025 — Jul 2026',
     place: 'Mexico City · Legaltech',
-    note: 'First venture: AI platform automating notarial processes. Defined the product from scratch and validated it pitching directly to notary offices.',
+    note: 'First venture: AI platform automating notarial processes. Defined the product from scratch and validated it positioning the solution directly to 6+ notaries.',
   },
   {
     company: 'Dingdoor',
     role: 'Head of Product',
-    period: 'Oct 2023 — Jan 2026',
+    period: 'Oct 2023 — Dec 2025',
     place: 'Miami · Home Services Marketplace',
-    note: 'Grew monthly requests 4×, signed up 30,000+ users and tripled annual revenue. Led a 10-person team across 5 countries.',
+    note: 'Grew monthly requests 4×, signed up 30,000+ users and tripled annual revenue. Set quarterly OKRs for an 8-person team across 5 Latin American countries.',
   },
   {
     company: 'Play Business',
-    role: 'Head of Design',
+    role: 'VP of Product',
     period: 'May 2016 — Sep 2023',
     place: 'Mexico City · Fintech',
-    note: 'Product vision and design strategy for LatAm’s leading crowdfunding platform. CNBV Fintech certification, 100+ feature design system.',
+    note: 'Product vision and design strategy for LatAm’s leading crowdfunding platform. Led KYC and CNBV Fintech certification; 50+ platform features.',
   },
 ];
 
